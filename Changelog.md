@@ -1,6 +1,6 @@
 ### v0.3.0 (current version)
 
-**Tested against ArangoDB v1.3.2**
+Tested against ArangoDB v1.3.2
 
  - Add Deserializable property for ArangoProperty class to flag selected properties for custom de/serialization functionality.
 
