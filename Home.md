@@ -1,5 +1,3 @@
-# ArangoDB-NET driver wiki
-
  - [Installation](https://github.com/yojimbo87/ArangoDB-NET/wiki#installation)
  - [[Changelog | Changelog]]
 
