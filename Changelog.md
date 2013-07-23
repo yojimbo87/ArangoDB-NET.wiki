@@ -6,13 +6,19 @@ Tested against ArangoDB v1.3.2
 
 ### v0.2.1
 
+Tested against ArangoDB v1.3.2
+
  - Add short version of edge Create method which accepts from and to parameters.
 
 ### v0.1.1
 
+Tested against ArangoDB v1.3.2
+
  - Fix collection creation with custom key options.
 
 ### v0.1.0
+
+Tested against ArangoDB v1.3.2
 
  - Add API for AQL queries (cursors).
  - Add API for edges.
