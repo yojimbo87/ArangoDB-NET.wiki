@@ -1,18 +1,18 @@
-## v0.3.0 (current version)
+### v0.3.0 (current version)
 
 **Tested against ArangoDB v1.3.2**
 
  - Add Deserializable property for ArangoProperty class to flag selected properties for custom de/serialization functionality.
 
-## v0.2.1
+### v0.2.1
 
  - Add short version of edge Create method which accepts from and to parameters.
 
-## v0.1.1
+### v0.1.1
 
  - Fix collection creation with custom key options.
 
-## v0.1.0
+### v0.1.0
 
  - Add API for AQL queries (cursors).
  - Add API for edges.
