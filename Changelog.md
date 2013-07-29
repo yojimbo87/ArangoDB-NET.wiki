@@ -1,4 +1,10 @@
-### v0.4.1 (current version)
+### v0.5.0 (current version)
+
+Tested against ArangoDB v1.3.2
+
+ - [New] Add option to deserialize DateTime objects as string values.
+
+### v0.4.1
 
 Tested against ArangoDB v1.3.2
 
