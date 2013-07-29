@@ -1,27 +1,34 @@
-### v0.3.0 (current version)
+### v0.4.0 (current version)
 
 Tested against ArangoDB v1.3.2
 
- - Add Deserializable property for ArangoProperty class to flag selected properties for custom de/serialization functionality.
+ - [New] Add compare functionality to Document class which evaluates fields of two objects for equality.
+ - [Change] Document deserialize method is now static.
+
+### v0.3.0
+
+Tested against ArangoDB v1.3.2
+
+ - [New] Add Deserializable property for ArangoProperty class to flag selected properties for custom de/serialization functionality.
 
 ### v0.2.1
 
 Tested against ArangoDB v1.3.2
 
- - Add short version of edge Create method which accepts from and to parameters.
+ - [New] Add short version of edge Create method which accepts from and to parameters.
 
 ### v0.1.1
 
 Tested against ArangoDB v1.3.2
 
- - Fix collection creation with custom key options.
+ - [Fix] Fix collection creation with custom key options.
 
 ### v0.1.0
 
 Tested against ArangoDB v1.3.2
 
- - Add API for AQL queries (cursors).
- - Add API for edges.
- - Add API for documents.
- - Add API for collections.
- - Add API for managing database connections.
+ - [New] Add API for AQL queries (cursors).
+ - [New] Add API for edges.
+ - [New] Add API for documents.
+ - [New] Add API for collections.
+ - [New] Add API for managing database connections.
