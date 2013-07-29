@@ -1,4 +1,10 @@
-### v0.4.0 (current version)
+### v0.4.1 (current version)
+
+Tested against ArangoDB v1.3.2
+
+ - [Fix] Fix document compare with fields that contain null values.
+
+### v0.4.0
 
 Tested against ArangoDB v1.3.2
 
