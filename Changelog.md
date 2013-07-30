@@ -1,3 +1,7 @@
+### v0.6.0 (next version)
+
+ - [New] Option to deserialize DateTime objects as string values can be set globally through ArangoClient class.
+
 ### v0.5.0 (current version)
 
 Tested against ArangoDB v1.3.2
