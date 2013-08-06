@@ -1,4 +1,4 @@
-### v0.6.0 (next version)
+### v0.6.0 (current version)
 
 Tested against ArangoDB v1.3.2
 
@@ -6,7 +6,7 @@ Tested against ArangoDB v1.3.2
  - [New] Add option to setup bind variables for AQL queries.
  - [Change] Fluent API for executing AQL queries.
 
-### v0.5.0 (current version)
+### v0.5.0
 
 Tested against ArangoDB v1.3.2
 
