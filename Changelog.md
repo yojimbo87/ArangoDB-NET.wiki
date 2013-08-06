@@ -1,6 +1,10 @@
 ### v0.6.0 (next version)
 
+Tested against ArangoDB v1.3.2
+
  - [New] Option to deserialize DateTime objects as string values can be set globally through ArangoClient class.
+ - [New] Add option to setup bind variables for AQL queries.
+ - [Change] Fluent API for executing AQL queries.
 
 ### v0.5.0 (current version)
 
