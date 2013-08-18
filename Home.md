@@ -31,3 +31,7 @@ ArangoDatabase db = new ArangoDatabase("myDatabaseAlias");
 ```
 
 ### Basic API
+
+ - [[Documents | Documents]]
+ - [[Edges | Edges]]
+ - [[AQL queries | AQL-queries]]
