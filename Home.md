@@ -25,7 +25,7 @@ ArangoClient.AddDatabase(
 Connections to databases are then referenced with alias parameter and used transparently in ArangoDatabase instance.
 
 ```
-ArangoDatabase db = new ArangoDatabase("myDatabaseAlias");
+var db = new ArangoDatabase("myDatabaseAlias");
 
 // use db ...
 ```
