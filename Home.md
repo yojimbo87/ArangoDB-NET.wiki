@@ -6,7 +6,7 @@
 
 ### Installation
 
-Download/install [Nuget package](http://nuget.org/packages/ArangoDB-NET/) or clone [repository](https://github.com/yojimbo87/ArangoDB-NET) and build Arango.Client project.
+Download/install [Nuget package](http://nuget.org/packages/ArangoDB-NET/) or clone [repository](https://github.com/yojimbo87/ArangoDB-NET) and build `Arango.Client` project.
 
 ### Setup database connection pool with ArangoClient class
 
