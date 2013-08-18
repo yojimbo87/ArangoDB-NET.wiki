@@ -1,4 +1,15 @@
-### v0.6.0 (current version)
+### Roadmap for next versions
+
+ - Fluent API for AQL query generator.
+ - Support for async execution.
+
+### v0.7.0 (current version)
+
+Tested against ArangoDB v1.3.2
+
+ - [Change] Rename Run query method to ToList.
+
+### v0.6.0
 
 Tested against ArangoDB v1.3.2
 
