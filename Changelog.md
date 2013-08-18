@@ -1,7 +1,9 @@
-### Roadmap for next versions
+## Roadmap for future versions
 
  - Fluent API for AQL query generator.
  - Support for async execution.
+
+## Changelog
 
 ### v0.7.0 (current version)
 
