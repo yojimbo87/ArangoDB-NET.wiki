@@ -2,7 +2,7 @@
  - [Setup database connection pool with ArangoClient](https://github.com/yojimbo87/ArangoDB-NET/wiki#setup-database-connection-pool-with-arangoclient-class)
  - [Working with ArangoDatabase instance](https://github.com/yojimbo87/ArangoDB-NET/wiki#working-with-arangodatabase-instance)
  - [Basic API](https://github.com/yojimbo87/ArangoDB-NET/wiki#basic-api)
- - [[Changelog | Changelog]]
+ - [[Roadmap and changelog | Changelog]]
 
 ### Installation
 
