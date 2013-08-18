@@ -1,6 +1,5 @@
  - [Installation](https://github.com/yojimbo87/ArangoDB-NET/wiki#installation)
- - [Setup database connection pool with ArangoClient](https://github.com/yojimbo87/ArangoDB-NET/wiki#setup-database-connection-pool-with-arangoclient-class)
- - [Working with ArangoDatabase instance](https://github.com/yojimbo87/ArangoDB-NET/wiki#working-with-arangodatabase-instance)
+ - [Database connections and ArangoDatabase instance](https://github.com/yojimbo87/ArangoDB-NET/wiki#database-connections-and-arangodatabase-instance)
  - [Basic API](https://github.com/yojimbo87/ArangoDB-NET/wiki#basic-api)
  - [[Roadmap and changelog | Roadmap-and-changelog]]
 
@@ -8,8 +7,27 @@
 
 Download/install [Nuget package](http://nuget.org/packages/ArangoDB-NET/) or clone [repository](https://github.com/yojimbo87/ArangoDB-NET) and build `Arango.Client` project.
 
-### Setup database connection pool with ArangoClient class
+### Database connections and ArangoDatabase instance
 
-### Working with ArangoDatabase instance
+Pre-initialized connections to various databases can be created through `ArangoClient.AddDatabase` static method by supplying parameters to specific endpoint.
+
+```
+ArangoClient.AddDatabase(
+    "127.0.0.1",
+    8529,
+    false,
+    "usr",
+    "pwd",
+    "myDatabaseAlias"
+);
+```
+
+Pre-initialized connection is then referenced with alias parameter in ArangoDatabase instance
+
+```
+ArangoDatabase db = new ArangoDatabase("myDatabaseAlias");
+
+// use db ...
+```
 
 ### Basic API
