@@ -22,7 +22,7 @@ ArangoClient.AddDatabase(
 );
 ```
 
-Pre-initialized connection is then referenced with alias parameter in ArangoDatabase instance
+Connections to databases are then referenced with alias parameter and used transparently in ArangoDatabase instance.
 
 ```
 ArangoDatabase db = new ArangoDatabase("myDatabaseAlias");
