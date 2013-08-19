@@ -34,6 +34,28 @@ db.Document.Create("MyTestCollection", arangoDocument);
 
 ### Get document
 
+```
+public ArangoDocument Get(string id)
+public T Get<T>(string id)
+```
+
+Retrieves document object from database identified by ID.
+
+```
+var db = Database.GetTestDatabase();
+            
+// create document object
+var document = new ArangoDocument()
+    .SetField("foo", "foo string value")
+    .SetField("bar", 12345);
+
+// save it to database collection
+db.Document.Create("MyTestCollection", document);
+            
+// get the very same document from database
+var returnedDocument = db.Document.Get(document.Id);
+```
+
 ### Replace document
 
 ### Update document
