@@ -58,6 +58,33 @@ var returnedDocument = db.Document.Get(document.Id);
 
 ### Replace document
 
+```
+public bool Replace(ArangoDocument arangoDocument, bool waitForSync = false, string revision = null)
+public bool Replace<T>(T genericObject, bool waitForSync = false, string revision = null)
+```
+
+Replace existing document in database collection with another document object and retrieves boolean value indicating if the operation was successful.
+
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+// create document object
+var document = new ArangoDocument()
+    .SetField("foo", "foo string value")
+    .SetField("bar", 12345);
+
+// save it to database collection     
+db.Document.Create(Database.TestDocumentCollectionName, document);
+            
+// create new document object
+var newDocument = new ArangoDocument();
+newDocument.Id = document.Id;
+newDocument.SetField("baz.foo", "bar string value");
+
+// replace previously created document with new one
+var isReplaced = db.Document.Replace(newDocument);
+```
+
 ### Update document
 
 ### Delete document
