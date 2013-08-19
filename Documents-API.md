@@ -42,7 +42,7 @@ public T Get<T>(string id)
 Retrieves document object from database identified by ID.
 
 ```
-var db = Database.GetTestDatabase();
+var db = new ArangoDatabase("myDatabaseAlias");
             
 // create document object
 var document = new ArangoDocument()
