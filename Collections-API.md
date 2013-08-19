@@ -47,7 +47,7 @@ var db = new ArangoDatabase("myDatabaseAlias");
 
 var collection = db.Collection.Get("MyTestCollection");
 
-// collection variable should now contain data in following properties:
+// collection variable should now contain data also in the following properties:
 // - Id
 // - Name
 // - Status
