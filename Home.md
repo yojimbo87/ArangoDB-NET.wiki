@@ -1,6 +1,10 @@
  - [Installation](https://github.com/yojimbo87/ArangoDB-NET/wiki#installation)
  - [Database connections and ArangoDatabase instance](https://github.com/yojimbo87/ArangoDB-NET/wiki#database-connections-and-arangodatabase-instance)
  - [Basic API](https://github.com/yojimbo87/ArangoDB-NET/wiki#basic-api)
+    - [[Collections | Collections-API]]
+    - [[Documents | Documents-API]]
+    - [[Edges | Edges-API]]
+    - [[AQL queries | AQL-queries-API]]
  - [[Roadmap and changelog | Roadmap-and-changelog]]
 
 ### Installation
@@ -32,6 +36,7 @@ var db = new ArangoDatabase("myDatabaseAlias");
 
 ### Basic API
 
- - [[Documents API | Documents-API]]
- - [[Edges API | Edges-API]]
- - [[AQL queries API | AQL-queries-API]]
+ - [[Collections | Collections-API]]
+ - [[Documents | Documents-API]]
+ - [[Edges | Edges-API]]
+ - [[AQL queries | AQL-queries-API]]
