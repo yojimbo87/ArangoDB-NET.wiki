@@ -10,9 +10,6 @@ Documents are managed through Document property in ArangoDatabase class. Basic e
 
 ```
 public void Create(string collection, ArangoDocument arangoDocument, bool waitForSync = false, bool createCollection = false)
-```
-
-```
 public void Create<T>(string collection, T genericObject, bool waitForSync = false, bool createCollection = false)
 ```
 
