@@ -63,8 +63,6 @@ public bool Clear(string name)
 Removes all documnets from specified collection and returns boolean values which indicates if the collection was successfuly cleared.
 
 ```
-
-```
 var db = new ArangoDatabase("myDatabaseAlias");
 
 var isCleared = db.Collection.Clear("MyTestCollection");
@@ -77,8 +75,6 @@ public bool Delete(string name)
 ```
 
 Deletes specified collection from database and returnes boolean value which indicates if the collection was successfuly deleted.
-
-```
 
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
