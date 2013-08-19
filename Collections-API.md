@@ -11,7 +11,7 @@ Collections are managed through `Collection` property in `ArangoDatabase` class.
 public void Create(ArangoCollection collection)
 ```
 
-Creates collection in database and assigns additional data referenced object.
+Creates collection in database and assigns additional data to referenced object.
 
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
