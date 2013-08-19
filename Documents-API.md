@@ -1,4 +1,4 @@
-Documents are managed through Document property in ArangoDatabase class. Basic entity is represented by ArangoDocument class which contains properties that hold data about specific document. Below is a list of operations with usage examples for documents API:
+Documents are managed through Document property in ArangoDatabase class. Basic entity is represented by ArangoDocument class which contains properties that hold data about specific document. Some methods have also generic overloads which work with strongly typed objects. Below is a list of operations with usage examples for documents API:
 
  - [Create document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#create-document)
  - [Get document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#get-document)
@@ -7,6 +7,33 @@ Documents are managed through Document property in ArangoDatabase class. Basic e
  - [Delete document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#delete-document)
 
 ### Create document
+
+```
+public void Create(string collection, ArangoDocument arangoDocument, bool waitForSync = false, bool createCollection = false)
+```
+
+```
+public void Create<T>(string collection, T genericObject, bool waitForSync = false, bool createCollection = false)
+```
+
+Creates document in database collection and assigns additional data to referenced object.
+
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+
+// create document object with some data
+var arangoDocument = new ArangoDocument()
+    .SetField("foo", "foo string value")
+    .SetField("bar", 12345);
+
+// create document in database collection
+db.Document.Create("MyTestCollection", arangoDocument);
+
+// document object should now contain data also in the following properties:
+// - Id
+// - Key
+// - Revision
+```
 
 ### Get document
 
