@@ -5,6 +5,7 @@ Documents are managed through Document property in ArangoDatabase class. Basic e
  - [Replace document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#replace-document)
  - [Update document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#update-document)
  - [Delete document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#delete-document)
+ - [Check for document existence](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#check-for-document-existence)
 
 ### Create document
 
@@ -74,7 +75,7 @@ var document = new ArangoDocument()
     .SetField("bar", 12345);
 
 // save it to database collection     
-db.Document.Create(Database.TestDocumentCollectionName, document);
+db.Document.Create("MyTestCollection", document);
             
 // create new document object
 var newDocument = new ArangoDocument();
@@ -83,8 +84,87 @@ newDocument.SetField("baz.foo", "bar string value");
 
 // replace previously created document with new one
 var isReplaced = db.Document.Replace(newDocument);
+
+// document object should now have following properties updated:
+// - Id
+// - Key
+// - Revision
 ```
 
 ### Update document
 
+```
+public bool Update(ArangoDocument arangoDocument, bool waitForSync = false, string revision = null)
+public bool Update<T>(T genericObject, bool waitForSync = false, string revision = null)
+```
+
+Updates existing document in database collection and retrieves boolean value indicating if the operation was successful.
+
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+// create document object
+var document = new ArangoDocument()
+    .SetField("foo", "foo string value")
+    .SetField("bar", 12345);
+            
+// save it to database collection
+db.Document.Create("MyTestCollection", document);
+            
+// update data in that document
+document.SetField("baz.foo", "bar string value");
+            
+// update document in database
+var isUpdated = db.Document.Update(document);
+
+// document object should now have following properties updated:
+// - Id
+// - Key
+// - Revision
+```
+
 ### Delete document
+
+```
+public bool Delete(string id)
+```
+
+Deletes specified document from database collection and returnes boolean value which indicates if the operation was successful.
+
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+
+// create document object with some data
+var document = new ArangoDocument()
+    .SetField("foo", "foo string value")
+    .SetField("bar", 12345);
+
+// create document in database collection
+db.Document.Create("MyTestCollection", document);
+
+// delete created document
+var isDeleted = db.Document.Delete(document.Id);
+```
+
+### Check for document existence
+
+```
+public bool Exists(string id)
+```
+
+Check for existence of specific document.
+
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+// create document object
+var document = new ArangoDocument()
+    .SetField("foo", "foo string value")
+    .SetField("bar", 12345);
+            
+// save it to database collection
+db.Document.Create("MyTestCollection", document);
+            
+// check if the created document exists in database        
+var exists = db.Document.Exists(document.Id);
+```
