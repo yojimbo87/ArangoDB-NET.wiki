@@ -16,7 +16,7 @@ Creates collection in database and assigns additional data to referenced object.
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
-// set collection data
+// create collection object
 var collection = new ArangoCollection();
 collection.Name = "MyTestCollection";
 collection.Type = ArangoCollectionType.Document;
@@ -24,7 +24,7 @@ collection.Type = ArangoCollectionType.Document;
 // create collection in database
 db.Collection.Create(collection);
 
-// collection variable should now contain data also in the following properties:
+// collection object should now contain data also in the following properties:
 // - Id
 // - Name
 // - Status
@@ -45,6 +45,7 @@ Retrieves collection object from database identified by its name.
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
+// get collection from database
 var collection = db.Collection.Get("MyTestCollection");
 
 // collection variable should now contain data also in the following properties:
@@ -65,6 +66,7 @@ Removes all documnets from specified collection and returns boolean values which
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
+// clear collection data
 var isCleared = db.Collection.Clear("MyTestCollection");
 ```
 
@@ -79,5 +81,6 @@ Deletes specified collection from database and returnes boolean value which indi
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
+// delete collection from database
 bool isDeleted = db.Collection.Delete("MyTestCollection");
 ```
