@@ -1,5 +1,6 @@
 ## Roadmap for future versions
 
+ - Docs
  - Fluent API for AQL query generator.
  - Support for async execution.
 
