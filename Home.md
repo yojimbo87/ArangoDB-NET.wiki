@@ -1,7 +1,7 @@
  - [Installation](https://github.com/yojimbo87/ArangoDB-NET/wiki#installation)
  - [Database connections and ArangoDatabase instance](https://github.com/yojimbo87/ArangoDB-NET/wiki#database-connections-and-arangodatabase-instance)
- - [Document class](https://github.com/yojimbo87/ArangoDB-NET/wiki#document-class)
  - [Basic API](https://github.com/yojimbo87/ArangoDB-NET/wiki#basic-api)
+    - [[Document class | Document-class]]
     - [[Collections | Collections-API]]
     - [[Documents | Documents-API]]
     - [[Edges | Edges-API]]
