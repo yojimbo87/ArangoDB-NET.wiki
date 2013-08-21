@@ -22,13 +22,17 @@ public void MapAttributesTo<T>(T genericObject)
 
 ### Usage examples
 
-Set fields:
+Set and get fields:
 ```
 // setup document with some fields
 var document = new Document()
     .SetField("foo", "string value 1")
-    .SetField("bar", "string value 2")
-    .SetField("baz.foo", "string value 3");
+    .SetField("bar", 12345)
+    .SetField("baz.foo", new List<string> { "one", "two", "three" });
+
+string foo = document.GetField<string>("foo");
+int bar = document.GetField<int>("bar");
+List<string> bazFoo = document.GetField<List<string>>("baz.foo");
 ```
 
 Compare two documents:
