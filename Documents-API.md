@@ -10,7 +10,7 @@ Documents are managed through Document property in `ArangoDatabase` class. Basic
 
 ### ArangoDocument class
 
-`ArangoDocument` class is similar to `Document` class and contains shortcut properties for few ArangoDB specific fields which can be found in document type collections data. These properties include `Id`, `Key` and `Revision`. Underlying document is accessible through `Document` property. It also contains following API:
+`ArangoDocument` class is similar to `Document` class and contains shortcut properties for few ArangoDB specific fields which can be found in document type collections data. These properties include `Id`, `Key` and `Revision`. Underlying document is accessible through `Document` property. It also expose following API:
 
 ```
 public ArangoDocument()
