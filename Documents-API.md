@@ -1,11 +1,30 @@
-Documents are managed through Document property in ArangoDatabase class. Basic entity is represented by ArangoDocument class which contains properties that hold data about specific document. Some methods have also generic overloads which work with strongly typed objects. Below is a list of operations with usage examples for documents API:
+Documents are managed through Document property in `ArangoDatabase` class. Basic entity is represented by `ArangoDocument` class which contains properties that hold data about specific document. Some methods have also generic overloads which work with strongly typed objects. Below is a list of operations with usage examples for documents API:
 
+ - [ArangoDocument class](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#arangodocument-class)
  - [Create document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#create-document)
  - [Get document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#get-document)
  - [Replace document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#replace-document)
  - [Update document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#update-document)
  - [Delete document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#delete-document)
  - [Check for document existence](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#check-for-document-existence)
+
+### ArangoDocument class
+
+`ArangoDocument` class is similar to `Document` class and contains shortcut properties for few ArangoDB specific fields which can be found in document type collections data. These properties include `Id`, `Key` and `Revision`. Underlying document is accessible through `Document` property. It also contains following API:
+
+```
+public ArangoDocument()
+public ArangoDocument(string jsonString)
+
+public bool HasField(string fieldPath)
+public T GetField<T>(string fieldPath)
+public ArangoDocument SetField<T>(string fieldPath, T value)
+public ArangoDocument RemoveField(string fieldPath)
+
+public string Serialize()
+public void MapAttributesTo<T>(T genericObject)
+public void MapAttributesFrom<T>(T genericObject)
+```
 
 ### Create document
 
