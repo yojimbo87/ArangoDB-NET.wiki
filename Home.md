@@ -1,5 +1,6 @@
  - [Installation](https://github.com/yojimbo87/ArangoDB-NET/wiki#installation)
  - [Database connections and ArangoDatabase instance](https://github.com/yojimbo87/ArangoDB-NET/wiki#database-connections-and-arangodatabase-instance)
+ - [Document class](https://github.com/yojimbo87/ArangoDB-NET/wiki#document-class)
  - [Basic API](https://github.com/yojimbo87/ArangoDB-NET/wiki#basic-api)
     - [[Collections | Collections-API]]
     - [[Documents | Documents-API]]
@@ -32,6 +33,30 @@ Connections to databases are then referenced with alias parameter and used trans
 var db = new ArangoDatabase("myDatabaseAlias");
 
 // use db ...
+```
+
+### Document class
+
+ArangoDB stores data in JSON format which is represented by `Document` class in driver. Structure of this class is based on `Dictionary<string, object>` and API similar to JSON style documents:
+
+```
+public Document()
+public Document(string json)
+
+public bool HasField(string fieldPath)
+public T GetField<T>(string fieldPath)
+public Document SetField<T>(string fieldPath, T value)
+public Document RemoveField(string fieldPath)
+public Document Except(params string[] fields)
+public bool Compare(Document document)
+
+public static string Serialize<T>(T obj)
+public static Document Deserialize(string json)
+public static Document Deserialize(string json, bool dateTimeAsString = false)
+
+public T To<T>()
+public void From<T>(T genericObject)
+public void MapAttributesTo<T>(T genericObject)
 ```
 
 ### Basic API
