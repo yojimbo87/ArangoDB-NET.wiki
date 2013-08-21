@@ -37,6 +37,7 @@ var db = new ArangoDatabase("myDatabaseAlias");
 
 ### Basic API
 
+ - [[Document class | Document-class]]
  - [[Collections | Collections-API]]
  - [[Documents | Documents-API]]
  - [[Edges | Edges-API]]
