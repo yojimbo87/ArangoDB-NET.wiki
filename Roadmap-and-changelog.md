@@ -3,6 +3,7 @@
  - Docs
  - Fluent API for AQL query generator.
  - Support for async execution.
+ - Improve connection handling.
  - [Fix] Fix checking for document field path which includes null value.
 
 ## Changelog
