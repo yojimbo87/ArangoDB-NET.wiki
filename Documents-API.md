@@ -169,7 +169,6 @@ person.LastName = "Bravo";
 db.Document.Create("MyTestCollection", person);
             
 person.FirstName = "Robert";
-person.Aliased = "aliased string";
             
 var isUpdated = db.Document.Update(person);
 ```
@@ -180,20 +179,17 @@ var isUpdated = db.Document.Update(person);
 public bool Delete(string id)
 ```
 
-Deletes specified document from database collection and returnes boolean value which indicates if the operation was successful.
+Deletes document with specified identifier.
 
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
-// create document object with some data
-var document = new ArangoDocument()
+var document = new Document()
     .SetField("foo", "foo string value")
     .SetField("bar", 12345);
 
-// create document in database collection
 db.Document.Create("MyTestCollection", document);
 
-// delete created document
 var isDeleted = db.Document.Delete(document.Id);
 ```
 
@@ -203,19 +199,16 @@ var isDeleted = db.Document.Delete(document.Id);
 public bool Exists(string id)
 ```
 
-Check for existence of specific document.
+Determines if the document with specified identifier is present in database.
 
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
             
-// create document object
-var document = new ArangoDocument()
+var document = new Document()
     .SetField("foo", "foo string value")
     .SetField("bar", 12345);
-            
-// save it to database collection
+
 db.Document.Create("MyTestCollection", document);
             
-// check if the created document exists in database        
 var exists = db.Document.Exists(document.Id);
 ```
