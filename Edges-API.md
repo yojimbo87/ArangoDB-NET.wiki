@@ -82,8 +82,8 @@ db.Document.Create("MyTestCollection", person1);
 db.Document.Create("MyTestCollection", person2);
             
 var edge = new Person();
-edge.From = person1.ThisIsId;
-edge.To = person2.ThisIsId;
+edge.From = person1.Id;
+edge.To = person2.Id;
 edge.Foo = "edge foo string";
             
 db.Edge.Create("MyTestEdgeCollection", edge);
