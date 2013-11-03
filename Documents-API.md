@@ -129,34 +129,49 @@ var isReplaced = db.Document.Replace(replacedPerson);
 
 ### Update document
 
+**Standard version**
+
 ```
-public bool Update(ArangoDocument arangoDocument, bool waitForSync = false, string revision = null)
-public bool Update<T>(T genericObject, bool waitForSync = false, string revision = null)
+public bool Update(Document document, bool waitForSync = false, string revision = null)
 ```
 
-Updates existing document in database collection and retrieves boolean value indicating if the operation was successful.
+Updates specified document. Passed document parameter will be updated with _id, _key and _rev fields.
 
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
             
-// create document object
-var document = new ArangoDocument()
+var document = new Document()
     .SetField("foo", "foo string value")
     .SetField("bar", 12345);
             
-// save it to database collection
 db.Document.Create("MyTestCollection", document);
             
-// update data in that document
 document.SetField("baz.foo", "bar string value");
             
-// update document in database
 var isUpdated = db.Document.Update(document);
+```
 
-// document object should now have following properties updated:
-// - Id
-// - Key
-// - Revision
+**Strongly typed version**
+
+```
+public bool Update<T>(T genericObject, bool waitForSync = false, string revision = null)
+```
+
+Updates specified document. Passed genericObject parameter will be updated with Identifier, Key and Revision properties if they were mapped through ArangoProperty class.
+
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+
+var person = new Person();
+person.FirstName = "Johny";
+person.LastName = "Bravo";
+
+db.Document.Create("MyTestCollection", person);
+            
+person.FirstName = "Robert";
+person.Aliased = "aliased string";
+            
+var isUpdated = db.Document.Update(person);
 ```
 
 ### Delete document
