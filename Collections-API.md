@@ -24,7 +24,7 @@ collection.Type = ArangoCollectionType.Document;
 // create collection in database
 db.Collection.Create(collection);
 
-// collection object should now contain data also in the following properties:
+// collection object should now contain data in the following properties:
 // - Id
 // - Name
 // - Status
@@ -48,7 +48,7 @@ var db = new ArangoDatabase("myDatabaseAlias");
 // get collection from database
 var collection = db.Collection.Get("MyTestCollection");
 
-// collection variable should now contain data also in the following properties:
+// collection variable should now contain data in the following properties:
 // - Id
 // - Name
 // - Status
@@ -61,7 +61,7 @@ var collection = db.Collection.Get("MyTestCollection");
 public bool Clear(string name)
 ```
 
-Removes all documnets from specified collection and returns boolean values which indicates if the collection was successfuly cleared.
+Removes all documnets from specified collection and returns boolean value which indicates if the collection was successfuly cleared.
 
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
