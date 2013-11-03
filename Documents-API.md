@@ -20,18 +20,11 @@ Creates document in specified collection. Passed document parameter will be upda
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
-// create document object with some data
 var document = new Document()
     .String("foo", "foo string value")
     .Int("bar", 12345);
 
-// create document in database collection
 db.Document.Create("MyTestCollection", document);
-
-// document object should now contain data in the following fields:
-// - _id
-// - _key
-// - _rev
 ```
 
 **Strongly typed version**
@@ -84,36 +77,54 @@ var person = db.Document.Get<Person>("MyTestCollection/1");
 
 ### Replace document
 
+**Standard version**
+
 ```
-public bool Replace(ArangoDocument arangoDocument, bool waitForSync = false, string revision = null)
-public bool Replace<T>(T genericObject, bool waitForSync = false, string revision = null)
+public bool Replace(Document document, bool waitForSync = false, string revision = null)
 ```
 
-Replace existing document in database collection with another document object and retrieves boolean value indicating if the operation was successful.
+Replaces specified document. Passed document parameter will be updated with _id, _key and _rev fields.
 
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
             
-// create document object
-var document = new ArangoDocument()
-    .SetField("foo", "foo string value")
-    .SetField("bar", 12345);
-
-// save it to database collection     
+var document = new Document()
+    .String("foo", "foo string value")
+    .Int("bar", 12345);
+     
 db.Document.Create("MyTestCollection", document);
             
-// create new document object
-var newDocument = new ArangoDocument();
-newDocument.Id = document.Id;
-newDocument.SetField("baz.foo", "bar string value");
+var newDocument = new Document()
+    .String("_id", document.Id)
+    .String("baz.foo", "bar string value");
 
-// replace previously created document with new one
+// replaces previously created document with new one
 var isReplaced = db.Document.Replace(newDocument);
+```
 
-// document object should now have following properties updated:
-// - Id
-// - Key
-// - Revision
+**Strongly typed version**
+
+```
+public bool Replace<T>(T genericObject, bool waitForSync = false, string revision = null)
+```
+
+Replaces specified document. Passed genericObject parameter will be updated with Identity, Key and Revision properties if they were mapped through ArangoProperty class.
+
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+
+var person = new Person();
+person.FirstName = "Johny";
+person.LastName = "Bravo";
+
+db.Document.Create("MyTestCollection", person);
+
+var replacedPerson = new Person();
+replacedPerson.Id = person.ThisIsId;
+replacedPerson.FirstName = "Nicola";
+replacedPerson.LastName = "Tesla";
+
+var isReplaced = db.Document.Replace(replacedPerson);
 ```
 
 ### Update document
