@@ -82,5 +82,5 @@ Deletes specified collection from database and returnes boolean value which indi
 var db = new ArangoDatabase("myDatabaseAlias");
 
 // delete collection from database
-bool isDeleted = db.Collection.Delete("MyTestCollection");
+var isDeleted = db.Collection.Delete("MyTestCollection");
 ```
