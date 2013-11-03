@@ -11,12 +11,10 @@ Edges are special type of document which are managed through `Edge` property in 
 
 **Simple version**
 
+Creates edge in specified collection.
 ```
 public Document Create(string collection, string from, string to, bool waitForSync = false, bool createCollection = false)
 ```
-
-Creates edge in specified collection.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
@@ -36,12 +34,10 @@ var edge = db.Edge.Create("MyTestEdgeCollection", doc1.String("_id"), doc2.Strin
 
 **Standard version**
 
+Creates edge in specified collection. Passed edge parameter will be updated with _id, _key and _rev fields.
 ```
 public void Create(string collection, Document edge, bool waitForSync = false, bool createCollection = false)
 ```
-
-Creates edge in specified collection. Passed edge parameter will be updated with _id, _key and _rev fields.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
@@ -67,12 +63,10 @@ db.Edge.Create("MyTestEdgeCollection", edge);
 
 **Strongly typed version**
 
+Creates edge in specified collection. Passed genericObject parameter will be updated with Identity, Key and Revision properties if they were mapped through ArangoProperty class.
 ```
 public void Create<T>(string collection, T genericObject, bool waitForSync = false, bool createCollection = false)
 ```
-
-Creates edge in specified collection. Passed genericObject parameter will be updated with Identity, Key and Revision properties if they were mapped through ArangoProperty class.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
@@ -112,4 +106,3 @@ db.Edge.Create("MyTestEdgeCollection", edge);
 
 
 ### Check for edge existence
-
