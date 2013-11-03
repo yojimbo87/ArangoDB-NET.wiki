@@ -1,0 +1,1 @@
+Edges are special type of document which are managed through `Edge` property in `ArangoDatabase` class. Basic entity is represented by `Document` class which can hold data about specific edge. Some methods have also generic overloads which work with strongly typed objects.
