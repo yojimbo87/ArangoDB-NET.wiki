@@ -9,52 +9,77 @@ Documents are managed through `Document` property in `ArangoDatabase` class. Bas
 
 ### Create document
 
+**Standard version**
+
 ```
-public void Create(string collection, ArangoDocument arangoDocument, bool waitForSync = false, bool createCollection = false)
-public void Create<T>(string collection, T genericObject, bool waitForSync = false, bool createCollection = false)
+public void Create(string collection, Document document, bool waitForSync = false, bool createCollection = false)
 ```
 
-Creates document in database collection and assigns additional data to referenced object.
+Creates document in specified collection. Passed document parameter will be updated with _id, _key and _rev fields.
 
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
 // create document object with some data
-var arangoDocument = new ArangoDocument()
-    .SetField("foo", "foo string value")
-    .SetField("bar", 12345);
+var document = new Document()
+    .String("foo", "foo string value")
+    .Int("bar", 12345);
 
 // create document in database collection
-db.Document.Create("MyTestCollection", arangoDocument);
+db.Document.Create("MyTestCollection", document);
 
-// document object should now contain data also in the following properties:
-// - Id
-// - Key
-// - Revision
+// document object should now contain data in the following fields:
+// - _id
+// - _key
+// - _rev
+```
+
+**Strongly typed version**
+
+```
+public void Create<T>(string collection, T genericObject, bool waitForSync = false, bool createCollection = false)
+```
+
+Creates document in specified collection. Passed genericObject parameter will be updated with Identity, Key and Revision properties if they were mapped through ArangoProperty class.
+
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+
+var person = new Person();
+person.FirstName = "Johny";
+person.LastName = "Bravo";
+
+db.Document.Create("MyTestCollection", person);
 ```
 
 ### Get document
 
+**Standard version**
+
 ```
-public ArangoDocument Get(string id)
-public T Get<T>(string id)
+public Document Get(string id)
 ```
 
-Retrieves document object from database identified by ID.
+Retrieves document with specified identifier.
 
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
             
-// create document object
-var document = new ArangoDocument()
-    .SetField("foo", "foo string value")
-    .SetField("bar", 12345);
+var document = db.Document.Get("MyTestCollection/1");
+```
 
-// save it to database collection
-db.Document.Create("MyTestCollection", document);
-            
-// get the very same document from database
-var returnedDocument = db.Document.Get(document.Id);
+**Strongly typed version**
+
+```
+public T Get<T>(string id)
+```
+
+Retrieves document with specified identifier mapped to object.
+
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+
+var person = db.Document.Get<Person>("MyTestCollection/1");
 ```
 
 ### Replace document
