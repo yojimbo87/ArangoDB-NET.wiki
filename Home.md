@@ -1,18 +1,20 @@
- - [Installation](https://github.com/yojimbo87/ArangoDB-NET/wiki#installation)
- - [Driver usage](https://github.com/yojimbo87/ArangoDB-NET/wiki#driver-usage)
- - [Basic API](https://github.com/yojimbo87/ArangoDB-NET/wiki#basic-api)
-    - [[Document class | Document-class]]
-    - [[Collections | Collections-API]]
-    - [[Documents | Documents-API]]
-    - [[Edges | Edges-API]]
-    - [[AQL queries | AQL-queries-API]]
- - [[Roadmap and changelog | Roadmap-and-changelog]]
+Currently supported ArangoDB version is **>= 1.4**.
+
+- [Installation](https://github.com/yojimbo87/ArangoDB-NET/wiki#installation)
+- [Driver usage](https://github.com/yojimbo87/ArangoDB-NET/wiki#driver-usage)
+- [Basic API](https://github.com/yojimbo87/ArangoDB-NET/wiki#basic-api)
+  - [[Document class | Document-class]]
+  - [[Collections | Collections-API]]
+  - [[Documents | Documents-API]]
+  - [[Edges | Edges-API]]
+  - [[AQL queries | AQL-queries-API]]
+- [[Roadmap and changelog | Roadmap-and-changelog]]
 
 ### Installation
 
 There are two ways how to install the driver:
 - download and install [nuget package](http://nuget.org/packages/ArangoDB-NET/) which contains latests stable version
-- clone [ArangoDB-NET repository](https://github.com/yojimbo87/ArangoDB-NET) and build master branch which contains most recent code
+- or clone [ArangoDB-NET repository](https://github.com/yojimbo87/ArangoDB-NET) and build master branch which contains most recent code
 
 ### Driver usage
 
@@ -41,7 +43,7 @@ var db = new ArangoDatabase("myDatabaseAlias");
 ### Basic API
 
  - [[Document class | Document-class]]
- - [[Collections | Collections-API]]
- - [[Documents | Documents-API]]
- - [[Edges | Edges-API]]
+ - [[Managing collections | Collections-API]]
+ - [[Managing documents | Documents-API]]
+ - [[Managing edges | Edges-API]]
  - [[AQL queries | AQL-queries-API]]
