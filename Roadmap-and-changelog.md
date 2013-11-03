@@ -1,14 +1,19 @@
 ## Roadmap for future versions
 
- - Docs
- - Fluent API for AQL query generator.
+ - Fluent API for generating AQL queries.
  - Support for async execution.
- - Improve connection handling.
- - [Fix] Fix checking for document field path which includes null value.
 
 ## Changelog
 
-### v0.7.0 (current version)
+### v0.8.0 (current version)
+
+ - [New] Implement ArangoDB 1.4 database API.
+ - [New] Implement API for handling AQL user functions.
+ - [New] Add XML docs.
+ - [Change] Improve connection handling.
+ - [Fix] Fix checking for document field path which includes null value.
+
+### v0.7.0
 
 Tested against ArangoDB v1.3.2
 
