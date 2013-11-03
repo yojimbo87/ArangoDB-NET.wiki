@@ -7,6 +7,8 @@
 
 ### v0.8.0 (current version)
 
+Tested against ArangoDB v1.4.0
+
  - [New] Implement ArangoDB 1.4 database API.
  - [New] Implement API for handling AQL user functions.
  - [New] Add XML docs.
