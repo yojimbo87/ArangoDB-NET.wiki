@@ -4,9 +4,9 @@ Currently supported ArangoDB version is **>= 1.4**.
 - [Driver usage](https://github.com/yojimbo87/ArangoDB-NET/wiki#driver-usage)
 - [Basic API](https://github.com/yojimbo87/ArangoDB-NET/wiki#basic-api)
   - [[Document class | Document-class]]
-  - [[Collections | Collections-API]]
-  - [[Documents | Documents-API]]
-  - [[Edges | Edges-API]]
+  - [[Managing collections | Collections-API]]
+  - [[Managing documents | Documents-API]]
+  - [[Managing edges | Edges-API]]
   - [[AQL queries | AQL-queries-API]]
 - [[Roadmap and changelog | Roadmap-and-changelog]]
 
