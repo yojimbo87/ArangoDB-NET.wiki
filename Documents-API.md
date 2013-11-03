@@ -11,12 +11,10 @@ Documents are managed through `Document` property in `ArangoDatabase` class. Bas
 
 **Standard version**
 
+Creates document in specified collection. Passed document parameter will be updated with _id, _key and _rev fields.
 ```
 public void Create(string collection, Document document, bool waitForSync = false, bool createCollection = false)
 ```
-
-Creates document in specified collection. Passed document parameter will be updated with _id, _key and _rev fields.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
@@ -29,12 +27,10 @@ db.Document.Create("MyTestCollection", document);
 
 **Strongly typed version**
 
+Creates document in specified collection. Passed genericObject parameter will be updated with Identity, Key and Revision properties if they were mapped through ArangoProperty class.
 ```
 public void Create<T>(string collection, T genericObject, bool waitForSync = false, bool createCollection = false)
 ```
-
-Creates document in specified collection. Passed genericObject parameter will be updated with Identity, Key and Revision properties if they were mapped through ArangoProperty class.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
@@ -49,12 +45,10 @@ db.Document.Create("MyTestCollection", person);
 
 **Standard version**
 
+Retrieves document with specified identifier.
 ```
 public Document Get(string id)
 ```
-
-Retrieves document with specified identifier.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
             
@@ -63,12 +57,10 @@ var document = db.Document.Get("MyTestCollection/1");
 
 **Strongly typed version**
 
+Retrieves document with specified identifier mapped to object.
 ```
 public T Get<T>(string id)
 ```
-
-Retrieves document with specified identifier mapped to object.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
@@ -79,12 +71,10 @@ var person = db.Document.Get<Person>("MyTestCollection/1");
 
 **Standard version**
 
+Replaces specified document. Passed document parameter will be updated with _id, _key and _rev fields.
 ```
 public bool Replace(Document document, bool waitForSync = false, string revision = null)
 ```
-
-Replaces specified document. Passed document parameter will be updated with _id, _key and _rev fields.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
             
@@ -98,18 +88,15 @@ var newDocument = new Document()
     .String("_id", document.Id)
     .String("baz.foo", "bar string value");
 
-// replaces previously created document with new one
 var isReplaced = db.Document.Replace(newDocument);
 ```
 
 **Strongly typed version**
 
+Replaces specified document. Passed genericObject parameter will be updated with Identity, Key and Revision properties if they were mapped through ArangoProperty class.
 ```
 public bool Replace<T>(T genericObject, bool waitForSync = false, string revision = null)
 ```
-
-Replaces specified document. Passed genericObject parameter will be updated with Identity, Key and Revision properties if they were mapped through ArangoProperty class.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
@@ -131,12 +118,10 @@ var isReplaced = db.Document.Replace(replacedPerson);
 
 **Standard version**
 
+Updates specified document. Passed document parameter will be updated with _id, _key and _rev fields.
 ```
 public bool Update(Document document, bool waitForSync = false, string revision = null)
 ```
-
-Updates specified document. Passed document parameter will be updated with _id, _key and _rev fields.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
             
@@ -153,12 +138,10 @@ var isUpdated = db.Document.Update(document);
 
 **Strongly typed version**
 
+Updates specified document. Passed genericObject parameter will be updated with Identifier, Key and Revision properties if they were mapped through ArangoProperty class.
 ```
 public bool Update<T>(T genericObject, bool waitForSync = false, string revision = null)
 ```
-
-Updates specified document. Passed genericObject parameter will be updated with Identifier, Key and Revision properties if they were mapped through ArangoProperty class.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
@@ -175,12 +158,10 @@ var isUpdated = db.Document.Update(person);
 
 ### Delete document
 
+Deletes document with specified identifier.
 ```
 public bool Delete(string id)
 ```
-
-Deletes document with specified identifier.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
 
@@ -195,12 +176,10 @@ var isDeleted = db.Document.Delete(document.Id);
 
 ### Check for document existence
 
+Determines if the document with specified identifier is present in database.
 ```
 public bool Exists(string id)
 ```
-
-Determines if the document with specified identifier is present in database.
-
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
             
