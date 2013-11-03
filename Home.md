@@ -2,12 +2,13 @@ Currently supported ArangoDB version is **>= 1.4**.
 
 - [Installation](https://github.com/yojimbo87/ArangoDB-NET/wiki#installation)
 - [Driver usage](https://github.com/yojimbo87/ArangoDB-NET/wiki#driver-usage)
-- [Basic API](https://github.com/yojimbo87/ArangoDB-NET/wiki#basic-api)
+- [Database API](https://github.com/yojimbo87/ArangoDB-NET/wiki#database-api)
   - [[Document class | Document-class]]
   - [[Managing collections | Collections-API]]
   - [[Managing documents | Documents-API]]
   - [[Managing edges | Edges-API]]
   - [[AQL queries | AQL-queries-API]]
+  - [[Managing AQL user functions | Functions-API]]
 - [[Roadmap and changelog | Roadmap-and-changelog]]
 
 ### Installation
@@ -40,10 +41,11 @@ var db = new ArangoDatabase("myDatabaseAlias");
 // use db ...
 ```
 
-### Basic API
+### Database API
 
- - [[Document class | Document-class]]
- - [[Managing collections | Collections-API]]
- - [[Managing documents | Documents-API]]
- - [[Managing edges | Edges-API]]
- - [[AQL queries | AQL-queries-API]]
+- [[Document class | Document-class]]
+- [[Managing collections | Collections-API]]
+- [[Managing documents | Documents-API]]
+- [[Managing edges | Edges-API]]
+- [[AQL queries | AQL-queries-API]]
+- [[Managing AQL user functions | Functions-API]]
