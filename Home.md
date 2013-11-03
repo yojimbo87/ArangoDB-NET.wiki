@@ -2,13 +2,13 @@ Currently supported ArangoDB version is **>= 1.4**.
 
 - [Installation](https://github.com/yojimbo87/ArangoDB-NET/wiki#installation)
 - [Driver usage](https://github.com/yojimbo87/ArangoDB-NET/wiki#driver-usage)
-- [[Document class | Document-class]]
 - [Database API](https://github.com/yojimbo87/ArangoDB-NET/wiki#database-api)
   - [[Collections | Collections-API]]
   - [[Documents | Documents-API]]
   - [[Edges | Edges-API]]
   - [[AQL queries | AQL-queries-API]]
   - [[AQL user functions | Functions-API]]
+- [[Document class | Document-class]]
 - [[Roadmap and changelog | Roadmap-and-changelog]]
 
 ### Installation
