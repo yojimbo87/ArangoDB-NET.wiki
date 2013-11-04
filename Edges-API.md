@@ -91,7 +91,60 @@ db.Edge.Create("MyTestEdgeCollection", edge);
 
 ### Get edge
 
+**Standard version**
 
+Retrieves edge document with specified identifier.
+```
+public Document Get(string id)
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+
+var doc1 = new Document()
+    .String("foo", "foo string value 1")
+    .Int("bar", 12345);
+
+var doc2 = new Document()
+    .String("foo", "foo string value 2")
+    .Int("bar", 54321);
+
+db.Document.Create("MyTestCollection", doc1);
+db.Document.Create("MyTestCollection", doc2);
+
+var edge = db.Edge.Create("MyTestEdgeCollection", doc1.String("_id"), doc2.String("_id"));
+
+var returnedEdge = db.Edge.Get(edge.String("_id"));
+```
+
+**Strongly typed version**
+
+Retrieves edge with specified identifier mapped to object.
+```
+public T Get<T>(string id)
+```
+```
+var db = Database.GetTestDatabase();
+            
+var person1 = new Person();
+person1.FirstName = "Johny";
+person1.LastName = "Bravo";
+            
+var person2 = new Person();
+person2.FirstName = "Larry";
+person2.LastName = "Page";
+            
+db.Document.Create("MyTestCollection", person1);
+db.Document.Create("MyTestCollection", person2);
+            
+var edge = new Person();
+edge.From = person1.Id;
+edge.To = person2.Id;
+edge.Foo = "edge foo string";
+            
+db.Edge.Create("MyTestEdgeCollection", edge);
+
+var returnedEdge = db.Edge.Get<Person>(edge.Id);
+```
 
 ### Replace edge
 
