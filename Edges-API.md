@@ -226,6 +226,40 @@ var newEdge = new Document()
 var isReplaced = db.Edge.Replace(newEdge);
 ```
 
+**Strongly typed version**
+
+Replaces specified edge. Passed genericObject parameter will be updated with Identity, Key and Revision properties if they were mapped through ArangoProperty class.
+```
+public bool Replace<T>(T genericObject, bool waitForSync = false, string revision = null)
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+var person1 = new Person();
+person1.FirstName = "Johny";
+person1.LastName = "Bravo";
+            
+var person2 = new Person();
+person2.FirstName = "Larry";
+person2.LastName = "Page";
+            
+db.Document.Create("MyTestCollection", person1);
+db.Document.Create("MyTestCollection", person2);
+            
+var edge = new Person();
+edge.From = person1.Id;
+edge.To = person2.Id;
+edge.Foo = "edge foo string";
+            
+db.Edge.Create("MyTestEdgeCollection", edge);
+            
+var replacedEdge = new Person();
+replacedEdge.Id = edge.Id;
+replacedEdge.FirstName = "Robert";
+
+var isReplaced = db.Edge.Replace(replacedEdge);
+```
+
 ### Update edge
 
 
