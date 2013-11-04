@@ -295,6 +295,40 @@ edge.String("baz.foo", "bar string value");
 var isUpdated = db.Edge.Update(edge);
 ```
 
+**Strongly typed version**
+
+Updates specified edge. Passed genericObject parameter will be updated with Identity, Key and Revision properties if they were mapped through ArangoProperty class.
+```
+public bool Update<T>(T genericObject, bool waitForSync = false, string revision = null)
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+
+var person1 = new Person();
+person1.FirstName = "Johny";
+person1.LastName = "Bravo";
+            
+var person2 = new Person();
+person2.FirstName = "Larry";
+person2.LastName = "Page";
+            
+db.Document.Create("MyTestCollection", person1);
+db.Document.Create("MyTestCollection", person2);
+            
+var edge = new Person();
+edge.From = person1.Id;
+edge.To = person2.Id;
+edge.LastName = "Bravo";
+edge.Foo = "edge foo string";
+            
+db.Edge.Create("MyTestEdgeCollection", edge);
+            
+edge.FirstName = "Robert";
+edge.Foo = "other foo string";
+            
+var isUpdated = db.Edge.Update(edge);
+```
+
 ### Delete edge
 
 
