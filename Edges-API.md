@@ -331,6 +331,62 @@ var isUpdated = db.Edge.Update(edge);
 
 ### Delete edge
 
+Deletes edge with specified identifier.
+```
+public bool Delete(string id)
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+var doc1 = new Document()
+     .String("foo", "foo string value 1")
+     .Int("bar", 12345);
+            
+var doc2 = new Document()
+     .String("foo", "foo string value 2")
+     .Int("bar", 54321);
+            
+db.Document.Create("MyTestCollection", doc1);
+db.Document.Create("MyTestCollection", doc2);
 
+var edge = new Document()
+     .String("edgeFoo", "foo string value")
+     .Int("edgeBar", 12345)
+     .String("_from", doc1.String("_id"))
+     .String("_to", doc2.String("_id"));
+            
+db.Edge.Create("MyTestEdgeCollection", edge);
+            
+var isDeleted = db.Edge.Delete(edge.String("_id"));
+```
 
 ### Check for edge existence
+
+Determines if the edge with specified identifier is present in database.
+```
+public bool Exists(string id)
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+var doc1 = new Document()
+     .String("foo", "foo string value 1")
+     .Int("bar", 12345);
+            
+var doc2 = new Document()
+     .String("foo", "foo string value 2")
+     .Int("bar", 54321);
+            
+db.Document.Create("MyTestCollection", doc1);
+db.Document.Create("MyTestCollection", doc2);
+
+var edge = new Document()
+     .String("edgeFoo", "foo string value")
+     .Int("edgeBar", 12345)
+     .String("_from", doc1.String("_id"))
+     .String("_to", doc2.String("_id"));
+            
+db.Edge.Create("MyTestEdgeCollection", edge);
+            
+var exists = db.Edge.Exists(edge.String("_id"));
+```
