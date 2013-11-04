@@ -262,7 +262,38 @@ var isReplaced = db.Edge.Replace(replacedEdge);
 
 ### Update edge
 
+**Standard version**
 
+Updates specified edge. Passed edge parameter will be updated with _id, _key and _rev fields.
+```
+public bool Update(Document edge, bool waitForSync = false, string revision = null)
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+var doc1 = new Document()
+     .String("foo", "foo string value 1")
+     .Int("bar", 12345);
+            
+var doc2 = new Document()
+     .String("foo", "foo string value 2")
+     .Int("bar", 54321);
+            
+db.Document.Create("MyTestCollection", doc1);
+db.Document.Create("MyTestCollection", doc2);
+            
+var edge = new Document()
+    .String("edgeFoo", "foo string value")
+    .Int("edgeBar", 12345)
+    .String("_from", doc1.String("_id"))
+    .String("_to", doc2.String("_id"));
+            
+db.Edge.Create("MyTestEdgeCollection", edge);
+            
+edge.String("baz.foo", "bar string value");
+            
+var isUpdated = db.Edge.Update(edge);
+```
 
 ### Delete edge
 
