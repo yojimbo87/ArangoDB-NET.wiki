@@ -2,6 +2,7 @@ Edges are special type of document which are managed through `Edge` property in 
 
 - [Create edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#create-edge)
 - [Get edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#get-edge)
+- [Get list of edges](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#get-list-of-edges)
 - [Replace edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#replace-edge)
 - [Update edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#update-edge)
 - [Delete edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#delete-edge)
@@ -123,7 +124,7 @@ Retrieves edge with specified identifier mapped to object.
 public T Get<T>(string id)
 ```
 ```
-var db = Database.GetTestDatabase();
+var db = new ArangoDatabase("myDatabaseAlias");
             
 var person1 = new Person();
 person1.FirstName = "Johny";
@@ -144,6 +145,48 @@ edge.Foo = "edge foo string";
 db.Edge.Create("MyTestEdgeCollection", edge);
 
 var returnedEdge = db.Edge.Get<Person>(edge.Id);
+```
+
+### Get list of edges
+
+Retrieves list of edge documents from collection with specified direction.
+```
+public List<Document> Get(string collection, string vertexId, ArangoEdgeDirection direction = ArangoEdgeDirection.Any)
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+var doc1 = new Document()
+    .String("foo", "foo string value 1")
+    .Int("bar", 12345);
+            
+var doc2 = new Document()
+    .String("foo", "foo string value 2")
+    .Int("bar", 54321);
+            
+db.Document.Create("MyTestCollection", doc1);
+db.Document.Create("MyTestCollection", doc2);
+            
+// create test edge
+var edge1 = new Document()
+    .String("edgeFoo", "foo string value 1")
+    .Int("edgeBar", 12345)
+    .String("_from", doc1.String("_id"))
+    .String("_to", doc2.String("_id"));
+            
+db.Edge.Create("MyTestEdgeCollection", edge1);
+
+// create another test edge 
+var edge2 = new Document()
+    .String("edgeFoo", "foo string value 2")
+    .Int("edgeBar", 54321)
+    .String("_from", doc2.String("_id"))
+    .String("_to", doc1.String("_id"));
+            
+db.Edge.Create("MyTestEdgeCollection", edge2);
+       
+// get only outgoing edges (should be one)     
+var outEdges = db.Edge.Get("MyTestEdgeCollection", doc1.String("_id"), ArangoEdgeDirection.Out);
 ```
 
 ### Replace edge
