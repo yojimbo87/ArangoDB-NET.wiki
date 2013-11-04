@@ -4,7 +4,17 @@ Currently supported ArangoDB version is **>= 1.4.0**.
 - [Driver usage](https://github.com/yojimbo87/ArangoDB-NET/wiki#driver-usage)
 - [Database API](https://github.com/yojimbo87/ArangoDB-NET/wiki#database-api)
   - [[Collections | Collections-API]]
+    - [Create collection](https://github.com/yojimbo87/ArangoDB-NET/wiki/Collections-API#create-collection)
+    - [Get collection](https://github.com/yojimbo87/ArangoDB-NET/wiki/Collections-API#get-collection)
+    - [Clear collection](https://github.com/yojimbo87/ArangoDB-NET/wiki/Collections-API#clear-collection)
+    - [Delete collection](https://github.com/yojimbo87/ArangoDB-NET/wiki/Collections-API#delete-collection)
   - [[Documents | Documents-API]]
+    - [Create document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#create-document)
+    - [Get document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#get-document)
+    - [Replace document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#replace-document)
+    - [Update document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#update-document)
+    - [Delete document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#delete-document)
+    - [Check for document existence](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#check-for-document-existence)
   - [[Edges | Edges-API]]
     - [Create edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#create-edge)
     - [Get edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#get-edge)
@@ -51,7 +61,24 @@ var db = new ArangoDatabase("myDatabaseAlias");
 ### Database API
 
 - [[Collections | Collections-API]]
+  - [Create collection](https://github.com/yojimbo87/ArangoDB-NET/wiki/Collections-API#create-collection)
+  - [Get collection](https://github.com/yojimbo87/ArangoDB-NET/wiki/Collections-API#get-collection)
+  - [Clear collection](https://github.com/yojimbo87/ArangoDB-NET/wiki/Collections-API#clear-collection)
+  - [Delete collection](https://github.com/yojimbo87/ArangoDB-NET/wiki/Collections-API#delete-collection)
 - [[Documents | Documents-API]]
+  - [Create document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#create-document)
+  - [Get document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#get-document)
+  - [Replace document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#replace-document)
+  - [Update document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#update-document)
+  - [Delete document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#delete-document)
+  - [Check for document existence](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#check-for-document-existence)
 - [[Edges | Edges-API]]
+  - [Create edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#create-edge)
+  - [Get edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#get-edge)
+  - [Get list of edges](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#get-list-of-edges)
+  - [Replace edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#replace-edge)
+  - [Update edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#update-edge)
+  - [Delete edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#delete-edge)
+  - [Check for edge existence](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#check-for-edge-existence)
 - [[AQL queries | AQL-queries-API]]
 - [[AQL user functions | Functions-API]]
