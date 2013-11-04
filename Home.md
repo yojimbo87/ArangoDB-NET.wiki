@@ -6,6 +6,13 @@ Currently supported ArangoDB version is **>= 1.4.0**.
   - [[Collections | Collections-API]]
   - [[Documents | Documents-API]]
   - [[Edges | Edges-API]]
+    - [Create edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#create-edge)
+    - [Get edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#get-edge)
+    - [Get list of edges](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#get-list-of-edges)
+    - [Replace edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#replace-edge)
+    - [Update edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#update-edge)
+    - [Delete edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#delete-edge)
+    - [Check for edge existence](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#check-for-edge-existence)
   - [[AQL queries | AQL-queries-API]]
   - [[AQL user functions | Functions-API]]
 - [[Document class | Document-class]]
