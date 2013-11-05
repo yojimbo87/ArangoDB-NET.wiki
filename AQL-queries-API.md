@@ -1,12 +1,12 @@
 AQL queries are managed through `Query` property in `ArangoDatabase` class. Fluent API which chains methods with specific functionality is used before executing the query. Below is a list of operations with usage examples for querying API:
 
-- [Executing simple AQL query]()
+- [Executing AQL queries](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#executing-aql-queries)
 
-### Executing simple AQL query
+### Executing AQL queries
 
 **Return list of items**
 
-`ToList` method is used to return list of document from previously specified AQL query.
+`ToList` method is used to return list of documents from previously specified AQL query.
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
             
@@ -24,7 +24,7 @@ foreach (Document document in documents)
 }
 ```
 
-`ToList<T>` method is used to return list of objects of specific type from previously specified AQL query.
+`ToList<T>` method is used to return list of strongly typed objects from previously specified AQL query.
 ```
 var db = new ArangoDatabase("myDatabaseAlias");
             
@@ -43,3 +43,35 @@ foreach (string name in names)
 ```
 
 **Return single item**
+
+`ToObject` method is used to return single (or first) document from previously specified AQL query.
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+var aql = 
+    "FOR item IN MyTestCollection " +
+    "LIMIT 1 " +
+    "RETURN item";
+
+var document = db.Query
+    .Aql(aql)
+    .ToObject();
+
+// do something with document
+```
+
+`ToObject<T>` method is used to return single (or first) stongly typed object from previously specified AQL query.
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+var aql = 
+    "FOR item IN MyTestCollection " +
+    "LIMIT 1 " +
+    "RETURN item.firstName";
+
+var name = db.Query
+    .Aql(aql)
+    .ToObject<string>();
+
+// do something with name
+```
