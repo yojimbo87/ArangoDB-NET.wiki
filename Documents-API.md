@@ -1,4 +1,4 @@
-Documents are managed through `Document` property in `ArangoDatabase` class. Basic entity is represented by `Document` class which can hold data about specific document. Some methods have also generic overloads which work with strongly typed objects. Below is a list of operations with usage examples for documents API:
+[Documents](http://www.arangodb.org/manuals/current/HandlingDocuments.html) are managed through `Document` property in `ArangoDatabase` class. Basic entity is represented by `Document` class which can hold data about specific document. Some methods have also generic overloads which work with strongly typed objects. Below is a list of operations with usage examples for documents API:
 
  - [Create document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#create-document)
  - [Get document](https://github.com/yojimbo87/ArangoDB-NET/wiki/Documents-API#get-document)
