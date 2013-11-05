@@ -1,9 +1,9 @@
 [AQL user functions](http://www.arangodb.org/manuals/current/ExtendingAql.html) are managed through `Function` property in `ArangoDatabase` class. Below is a list of operations with usage examples for AQL user functions API:
 
-- [Create user function]()
-- [Get all user functions]()
-- [Replace user function]()
-- [Delete user function]()
+- [Create user function](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-user-functions-API#create-user-function)
+- [Get all user functions](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-user-functions-API#get-all-user-functions)
+- [Replace user function](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-user-functions-API#replace-user-function)
+- [Delete user function](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-user-functions-API#delete-user-function)
 
 ### Create user function
 
