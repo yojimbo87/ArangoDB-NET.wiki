@@ -1,4 +1,4 @@
-Edges are special type of document which are managed through `Edge` property in `ArangoDatabase` class. Basic entity is represented by `Document` class which can hold data about specific edge. Some methods have also generic overloads which work with strongly typed objects. Below is a list of operations with usage examples for edges API:
+[Edges](http://www.arangodb.org/manuals/current/HandlingEdges.html) are special type of document which are managed through `Edge` property in `ArangoDatabase` class. Basic entity is represented by `Document` class which can hold data about specific edge. Some methods have also generic overloads which work with strongly typed objects. Below is a list of operations with usage examples for edges API:
 
 - [Create edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#create-edge)
 - [Get edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#get-edge)
