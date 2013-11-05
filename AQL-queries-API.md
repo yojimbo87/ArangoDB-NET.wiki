@@ -1,4 +1,4 @@
-AQL queries are managed through `Query` property in `ArangoDatabase` class. Fluent API which chains methods with specific functionality is used before executing the query. Below is a list of operations with usage examples for querying API:
+[AQL](http://www.arangodb.org/manuals/current/Aql.html) queries are managed through `Query` property in `ArangoDatabase` class. Fluent API which chains methods with specific functionality is used before executing the query. Below is a list of operations with usage examples for querying API:
 
 - [Executing AQL queries](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#executing-aql-queries)
 - [AQL queries with parameters](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#aql-queries-with-bind-parameters)
