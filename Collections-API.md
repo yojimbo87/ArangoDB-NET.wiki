@@ -1,4 +1,4 @@
-Collections are managed through `Collection` property in `ArangoDatabase` class. Basic entity is represented by `ArangoCollection` class which contains properties that hold data about specific collection. Below is a list of operations with usage examples for collections API:
+[Collections](http://www.arangodb.org/manuals/current/HandlingCollections.html) are managed through `Collection` property in `ArangoDatabase` class. Basic entity is represented by `ArangoCollection` class which contains properties that hold data about specific collection. Below is a list of operations with usage examples for collections API:
 
  - [Create collection](https://github.com/yojimbo87/ArangoDB-NET/wiki/Collections-API#create-collection)
  - [Get collection](https://github.com/yojimbo87/ArangoDB-NET/wiki/Collections-API#get-collection)
