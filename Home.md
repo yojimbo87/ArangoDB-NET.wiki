@@ -26,7 +26,7 @@ Currently supported ArangoDB version is **>= 1.4.0**.
   - [[AQL queries | AQL-queries-API]]
       - [Executing AQL queries](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#executing-aql-queries)
       - [AQL queries with parameters](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#aql-queries-with-bind-parameters)
-  - [[AQL user functions | Functions-API]]
+  - [[AQL user functions | AQL-user-functions-API]]
     - [Create user function](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-user-functions-API#create-user-function)
     - [Get all user functions](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-user-functions-API#get-all-user-functions)
     - [Replace user function](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-user-functions-API#replace-user-function)
@@ -89,7 +89,7 @@ var db = new ArangoDatabase("myDatabaseAlias");
 - [[AQL queries | AQL-queries-API]]
   - [Executing AQL queries](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#executing-aql-queries)
   - [AQL queries with parameters](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#aql-queries-with-bind-parameters)
-- [[AQL user functions | Functions-API]]
+- [[AQL user functions | AQL-user-functions-API]]
   - [Create user function](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-user-functions-API#create-user-function)
   - [Get all user functions](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-user-functions-API#get-all-user-functions)
   - [Replace user function](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-user-functions-API#replace-user-function)
