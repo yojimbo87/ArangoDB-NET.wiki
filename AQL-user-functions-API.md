@@ -1,0 +1,41 @@
+[AQL user functions](http://www.arangodb.org/manuals/current/ExtendingAql.html) are managed through `Function` property in `ArangoDatabase` class. Below is a list of operations with usage examples for AQL user functions API:
+
+- [Create user function]()
+- [Get user function]()
+- [Replace user function]()
+- [Delete user function]()
+
+### Create user function
+
+Creates AQL user function with specified name and code.
+```
+public bool Create(string name, string code)
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+
+var created = db.Function.Create(
+    "myfunctions::temperature::celsiustofahrenheit", 
+    "function (celsius) { return celsius * 1.8 + 32; }"
+);
+```
+
+### Get user function
+
+Retrieves list of all registered AQL user functions.
+```
+public List<Document> Get()
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+var name1 = "myfunctions::temperature::celsiustofahrenheit1";
+var code1 = "function (celsius) { return celsius * 1.8 + 40; }";
+var created1 = db.Function.Create(name1, code1);
+            
+var name2 = "myfunctions::temperature::celsiustofahrenheit2";
+var code2 = "function (celsius) { return celsius * 1.8 + 32; }";
+var created2 = db.Function.Create(name2, code2);
+            
+var functions = db.Function.Get();
+```
