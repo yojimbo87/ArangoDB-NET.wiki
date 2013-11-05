@@ -24,6 +24,8 @@ Currently supported ArangoDB version is **>= 1.4.0**.
     - [Delete edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#delete-edge)
     - [Check for edge existence](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#check-for-edge-existence)
   - [[AQL queries | AQL-queries-API]]
+      - [Executing AQL queries](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#executing-aql-queries)
+      - [AQL queries with parameters](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#aql-queries-with-bind-parameters)
   - [[AQL user functions | Functions-API]]
 - [[Document class | Document-class]]
 - [[Roadmap and changelog | Roadmap-and-changelog]]
@@ -81,4 +83,6 @@ var db = new ArangoDatabase("myDatabaseAlias");
   - [Delete edge](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#delete-edge)
   - [Check for edge existence](https://github.com/yojimbo87/ArangoDB-NET/wiki/Edges-API#check-for-edge-existence)
 - [[AQL queries | AQL-queries-API]]
+  - [Executing AQL queries](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#executing-aql-queries)
+  - [AQL queries with parameters](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#aql-queries-with-bind-parameters)
 - [[AQL user functions | Functions-API]]
