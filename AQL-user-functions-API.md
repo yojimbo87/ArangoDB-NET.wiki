@@ -1,7 +1,7 @@
 [AQL user functions](http://www.arangodb.org/manuals/current/ExtendingAql.html) are managed through `Function` property in `ArangoDatabase` class. Below is a list of operations with usage examples for AQL user functions API:
 
 - [Create user function]()
-- [Get user function]()
+- [Get all user functions]()
 - [Replace user function]()
 - [Delete user function]()
 
@@ -20,7 +20,7 @@ var created = db.Function.Create(
 );
 ```
 
-### Get user function
+### Get all user functions
 
 Retrieves list of all registered AQL user functions.
 ```
@@ -38,4 +38,41 @@ var code2 = "function (celsius) { return celsius * 1.8 + 32; }";
 var created2 = db.Function.Create(name2, code2);
             
 var functions = db.Function.Get();
+```
+
+### Replace user function
+
+Replaces existing AQL user function with new one.
+```
+public bool Replace(string name, string code)
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+
+var created = db.Function.Create(
+    "myfunctions::temperature::celsiustofahrenheit", 
+    "function (celsius) { return celsius * 1.8 + 40; }"
+);
+            
+var replaced = db.Function.Replace(
+    "myfunctions::temperature::celsiustofahrenheit", 
+    "function (celsius) { return celsius * 1.8 + 32; }"
+);
+```
+
+### Delete user function
+
+Deletes specified AQL user function.
+```
+public bool Delete(string name)
+```
+```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+var created = db.Function.Create(
+    "myfunctions::temperature::celsiustofahrenheit", 
+    "function (celsius) { return celsius * 1.8 + 40; }"
+);
+            
+var deleted = db.Function.Delete("myfunctions::temperature::celsiustofahrenheit");            
 ```
