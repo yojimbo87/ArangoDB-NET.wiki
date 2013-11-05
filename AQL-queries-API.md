@@ -1,7 +1,7 @@
 AQL queries are managed through `Query` property in `ArangoDatabase` class. Fluent API which chains methods with specific functionality is used before executing the query. Below is a list of operations with usage examples for querying API:
 
 - [Executing AQL queries](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#executing-aql-queries)
-- [AQL queries with parameters](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#aql-queries-with-parameters)
+- [AQL queries with parameters](https://github.com/yojimbo87/ArangoDB-NET/wiki/AQL-queries-API#aql-queries-with-bind-parameters)
 
 ### Executing AQL queries
 
@@ -77,8 +77,19 @@ var name = db.Query
 // do something with name
 ```
 
-### AQL queries with parameters
+### AQL queries with bind parameters
 
-
+`AddParameter` method is used to include bind parameters to the AQL query which will be executed.
 ```
+var db = new ArangoDatabase("myDatabaseAlias");
+            
+var aql = 
+    "FOR item IN MyTestCollection " +
+    "FILTER item.type == @itemType " +
+    "RETURN item";
+            
+var documents = db.Query
+    .Aql(aql)
+    .AddParameter("itemType", "product")
+    .ToList();
 ```
