@@ -3,6 +3,12 @@
  - Fluent API for generating AQL queries.
  - Support for async execution.
 
+### next version
+
+Tested against ArangoDB v1.4.0
+
+ - [Fix] Fix getting of DateTime array from document field which consist of long/string values.
+
 ## Changelog
 
 ### v0.8.0 (current version)
