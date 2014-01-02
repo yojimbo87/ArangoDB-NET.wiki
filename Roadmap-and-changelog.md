@@ -8,7 +8,6 @@
 Tested against ArangoDB v1.4.4
 
  - [New] Initial implementation of fluent API for writing AQL queries.
- - [Fix] Return of list of lists through AQL queries.
  - [Fix] Fix getting of DateTime array from document field which consist of long/string values.
 
 ## Changelog
