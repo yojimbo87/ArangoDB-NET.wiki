@@ -1,13 +1,16 @@
 ## Roadmap for future versions
 
+ - Implementation of index API.
  - Fluent API for generating AQL queries.
  - Support for async execution.
 
-### Next version
+### Next version (devel branch)
 
-Tested against ArangoDB v1.4.4
+Tested against ArangoDB v1.4.11
 
- - [New] Initial implementation of fluent API for writing AQL queries.
+ - [New] Ability to work with JSON.NET objects natively.
+ - [New] Support of ArangoDB 2.0.x.
+ - [Change] Refactored API.
  - [Fix] Fix getting of DateTime array from document field which consist of long/string values.
 
 ## Changelog
