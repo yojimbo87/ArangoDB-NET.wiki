@@ -1,4 +1,4 @@
-Currently supported ArangoDB version is **>= 1.4.0**.
+Currently supported ArangoDB version is **1.4.x**.
 
 - [Installation](https://github.com/yojimbo87/ArangoDB-NET/wiki#installation)
 - [Driver usage](https://github.com/yojimbo87/ArangoDB-NET/wiki#driver-usage)
